@@ -9,8 +9,18 @@ A similar tag, `last/[environment]/deploy` is maintained as a human-friendly ref
 
 The scripted components for building and deploying a container-image are contained in the project root's [justfile](https://github.com/revsys/revsys-nuremberg/blob/main/justfile).  The primary target is CI; however, running these commands locally works assuming access to the upstream registry.
 
+---
+
+## primary
+
+* build
+* push
+* test
+* regen-solr-image
+
 <details>
-<summary> primary targets </summary>
+<summary> ... </summary>
+
 <p>
 
 | target | args | summary |
@@ -26,8 +36,17 @@ The scripted components for building and deploying a container-image are contain
 
 </details>
 
+---
+
+## utility
+
+* regen-requirements
+* bump
+* solr-dc
+* ci-dc
+
 <details>
-<summary> utility targets </summary>
+<summary> ... </summary>
 <p>
 
 | target | args |  summary |
@@ -41,8 +60,15 @@ The scripted components for building and deploying a container-image are contain
 </details>
 
 
+## convenience
+
+* layers
+* registry
+* tag
+* version
+
 <details>
-<summary> convenience targets </summary>
+<summary> ... </summary>
 <p>
 
 | target | summary |
@@ -54,6 +80,8 @@ The scripted components for building and deploying a container-image are contain
 
 </p>
 </details>
+
+---
 
 ```mermaid 
 

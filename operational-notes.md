@@ -9,46 +9,59 @@ A similar tag, `last/[environment]/deploy` is maintained as a human-friendly ref
 
 The scripted components for building and deploying a container-image are contained in the project root's [justfile](https://github.com/revsys/revsys-nuremberg/blob/main/justfile).  The primary target is CI; however, running these commands locally works assuming access to the upstream registry.
 
-## primary targets
-
-
-| target | args | summary |
-|--------|------|---------|
-| build | | |
-| test | | |
-| push | | | 
-| deploy | | | 
-| regen-solr-image | | | 
-
-## utility targets
+<details>
+<summary> primary targets </summary>
+<p>
 
 | target | args | summary |
-|--------|------|---------|
-| regen-requirements | | |
-| bump | | |
-| solr-dc | | | 
-| ci-dc | | | 
-
-## informational targets
-
-
-* build step='release' action='--load' verbosity='1' # build [step], tag it with {{IMAGE_REGISTRY}}:{{VERSION}}-{{step}} except for release target
-    layers                     # display image layer names (e.g.: just build [name])
-    list
-    registry
-    shell                      # Get a bash shell in the web container
-    tag
-    update-local-tags
-    version
+|--------|-----:|---------|
+| build | step <br> action <br> verbosity |  corresponds to image layer id <br> (`--load` or `--push`) <br> `''` for _quiet_ |
+| push |  step | ibid. | 
+| test | _none_ | test-run as seen in CI ||
+| deploy | env | execute deployment to `env` environment | 
+| regen-solr-image | _none_ | sequence for generating the [django-haystack](https://github.com/django-haystack/django-haystack) [solr](https://https://solr.apache.org/) index and loading it to a container image | 
 
 
-```mermaid
-%%{init: { "theme": "neutral" } }%%
+</p>
+
+</details>
+
+<details>
+<summary> utility targets </summary>
+<p>
+
+| target | args |  summary |
+|--------|------|----------|
+| regen-requirements | _none_ | use pip-compile to regenerate [web/requirements.txt](https://github.com/revsys/revsys-nuremberg/blob/main/web/requirements.txt) and [web/requirements.prod.txt](https://github.com/revsys/revsys-nuremberg/blob/main/web/requirements.prod.txt) | 
+| bump | part <br> args | one of: _major, minor, patch, build_ <br> additional bump2version CLI flags (e.g.: `--dry-run --verbose`) | 
+| solr-dc | _none_ | wrapper for regen-solr-image docker-compose environment | 
+| ci-dc  | _none_ | wrapper for CI docker-compose environment |
+
+</p>
+</details>
 
 
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
+<details>
+<summary> convenience targets </summary>
+<p>
+
+| target | summary |
+|--------|---------|
+| layers | list layer ids from `./Dockerfile` | 
+| registry | display registry string | 
+| tag | registry + image version | 
+| version | image version | 
+
+</p>
+</details>
+
+```mermaid 
+
+stateDiagram-v2
+    state if_state <<choice>>
+    [*] --> IsPositive
+    IsPositive --> if_state
+    if_state --> False: if n < 0
+    if_state --> True : if n >= 0
+
 ```

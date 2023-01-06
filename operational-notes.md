@@ -1,13 +1,23 @@
 
-```mermaid 
+```mermaid
+
 
 stateDiagram-v2
-    changeDetected: git log -1 --format=%H <br> -- dumps/*latest.sqlite*
-    state changeDetected <<choice>>
-    [*] --> solrCheck
-    solrCheck --> changeDetected
-    changeDetected --> False: != HEAD
-    changeDetected --> True: == HEAD
+
+    state solrCheck {
+      [*] --> changeDetected: last commit == HEAD
+     
+
+      note left of changeDetected
+        git log -1 --format=%H <br> -- dumps/*latest.sqlite*
+      end note 
+
+      state changeDetected <<choice>>
+     
+      changeDetected --> pullExisting: False
+      changeDetected --> regenSolr: True
+
+    }
    
 
 

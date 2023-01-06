@@ -16,7 +16,13 @@ stateDiagram-v2
      
       changeDetected --> pullExisting: False
       changeDetected --> regenSolr: True
-      pullExisting --> [*]
+      pullExisting --> checkCurrentSolrExists
+
+      state checkCurrentSolrExists <<choice>>
+      checkCurrentSolrExists --> pullSolrImage: True
+      checkCurrentSolrExists --> regenSolr: False
+      
+
       regenSolr --> [*]
     }
    

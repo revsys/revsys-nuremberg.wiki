@@ -5,18 +5,19 @@
 stateDiagram-v2
 
     state solrCheck {
-      [*] --> changeDetected: last commit == HEAD
+      [*] --> changeDetected 
      
 
       note left of changeDetected
-        git log -1 --format=%H <br> -- dumps/*latest.sqlite*
+        last commit for latest == HEAD 
       end note 
 
       state changeDetected <<choice>>
      
       changeDetected --> pullExisting: False
       changeDetected --> regenSolr: True
-
+      pullExisting --> [*]
+      regenSolr --> [*]
     }
    
 

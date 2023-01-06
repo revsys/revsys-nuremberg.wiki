@@ -23,13 +23,13 @@ stateDiagram-v2
       end note 
       
       regenSolr: just regen-solr-image
-      regenSolr --> [*]
+      regenSolr --> untagSolrImage
 
       pullSolrImage: docker pull $( just tag )-solr
       pullSolrImage --> untagSolrImage
 
       untagSolrImage: docker tag $( just tag )-solr solr
-      untagSolrImage --> [*]
+      untagSolrImage --> bumpVersion
       note left of untagSolrImage
         untag image
       end note

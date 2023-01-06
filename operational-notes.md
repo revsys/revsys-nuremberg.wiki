@@ -5,30 +5,35 @@
 stateDiagram-v2
     solrCheck: check for new sqlite data set
     state solrCheck {
-       [*] --> changeDetected
-     
-
-
+      [*] --> changeDetected
 
       changeDetected: does last commit to *latest.sql* == HEAD?
       state changeDetected <<choice>>
      
       changeDetected --> checkCurrentSolrExists: False
       changeDetected --> regenSolr: True
+
+      state checkCurrentSolrExists <<choice>>
+      checkCurrentSolrExists: does solr image exist?
+      checkCurrentSolrExists --> pullSolrImage: True
+      checkCurrentSolrExists --> regenSolr: False
      
       note left of checkCurrentSolrExists
         docker manifest inspect $( just tag )-solr
       end note 
-
-      checkCurrentSolrExists: does solr image exist?
-      state checkCurrentSolrExists <<choice>>
-      checkCurrentSolrExists --> pullSolrImage: True
-      checkCurrentSolrExists --> regenSolr: False
       
       regenSolr: just regen-solr-image
       regenSolr --> [*]
 
+      pullSolrImage: docker pull $( just tag )-solr
+      pullSolrImage --> untagSolrImage
 
+      untagSolrImage: docker tag $( just tag )-solr solr
+
+      note left of untagSolrImage
+        untag image
+      end note
+      untagSolrImage --> [*]
     }
    
 

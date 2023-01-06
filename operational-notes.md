@@ -29,26 +29,38 @@ stateDiagram-v2
       pullSolrImage --> untagSolrImage
 
       untagSolrImage: docker tag $( just tag )-solr solr
-      untagSolrImage --> bumpVersion
+      untagSolrImage --> postCheck
       note left of untagSolrImage
         untag image
       end note
       
     }
-   
+
+   postCheck: build and test
+   state postCheck {
+     [*] --> bumpVersion
+     bumpVersion --> retagSolrImage
+     retagSolrImage: docker tag solr $( just tag )-solr
+     retagSolrImage --> buildTestRunner
+     buildTestRunner: just build tester
+     buildTestRunner --> runTests
+     runTests: just test
+     runTests --> [*]
+  
+
  bumpVersion: update build version metadata
-    note right of bumpVersion
+    note left of bumpVersion
       only fires on main
     end note
     state bumpVersion {
       [*] --> bvPatch: on PR merge
-      [*] --> bvMerge: on direct merge to main
+      [*] --> bvMerge: on direct push
       bvPatch: just bump patch
       bvPatch --> [*]
       bvMerge: just bump build
-      bvMerge --> [*]       
+      bvMerge --> [*]
     }
-
+ }
 ```
 
 

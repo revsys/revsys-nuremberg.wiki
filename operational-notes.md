@@ -3,15 +3,16 @@
 
 stateDiagram-v2
 
-    solrCheck: check for new sqlite data set
-    state solrCheck {
+    onPush: onPush events
+    state onPush {
       [*] --> changeDetected
+    }
 
-      changeDetected: does last commit to *latest.sql* == HEAD?
-      state changeDetected <<choice>>
-     
-      changeDetected --> checkCurrentSolrExists: False
-      changeDetected --> regenSolr: True
+    changeDetected: does last commit to dumps/*latest.sql* == HEAD?
+    state changeDetected {
+      state newData <<choice>>
+      newData --> checkCurrentSolrExists: False
+      newData --> regenSolr: True
 
       state checkCurrentSolrExists <<choice>>
       checkCurrentSolrExists: does solr image exist?

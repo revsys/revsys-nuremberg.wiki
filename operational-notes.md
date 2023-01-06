@@ -1,8 +1,8 @@
 
 ```mermaid
 
-
 stateDiagram-v2
+
     solrCheck: check for new sqlite data set
     state solrCheck {
       [*] --> changeDetected
@@ -29,16 +29,26 @@ stateDiagram-v2
       pullSolrImage --> untagSolrImage
 
       untagSolrImage: docker tag $( just tag )-solr solr
-
+      untagSolrImage --> [*]
       note left of untagSolrImage
         untag image
       end note
-      untagSolrImage --> [*]
+      
     }
    
-
+ bumpVersion: update build version metadata
+    state bumpVersion {
+      [*] --> bvPatch: on PR merge
+      [*] --> bvMerge: on direct merge to main
+      bvPatch: just bump patch
+      bvPatch --> [*]
+      bvMerge: just bump build
+      bvMerge --> [*]       
+    }
 
 ```
+
+
 
 # deployment tags
 

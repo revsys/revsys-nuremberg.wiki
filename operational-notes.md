@@ -37,6 +37,9 @@ stateDiagram-v2
     }
    
  bumpVersion: update build version metadata
+    note right of bumpVersion
+      only fires on main
+    end note
     state bumpVersion {
       [*] --> bvPatch: on PR merge
       [*] --> bvMerge: on direct merge to main
